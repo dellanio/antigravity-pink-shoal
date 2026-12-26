@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "antigravity-pink-shoal",
+  "displayName": "Pink Shoal",
+  "version": "1.0.0",
+  "description": "Dark magenta ocean theme with a living shoal of fish that streams, turns and scatters under a bright pink sun, with matching syntax colors.",
+  "author": {
+    "name": "Dellanio",
+    "url": "https://github.com/dellanio"
+  },
+  "homepage": "https://github.com/dellanio/antigravity-pink-shoal",
+  "repository": "https://github.com/dellanio/antigravity-pink-shoal",
+  "license": "MIT",
+  "keywords": ["theme", "dark-theme", "ocean", "fish", "pink", "animated", "wallpaper"],
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "How do I apply the Pink Shoal theme and preview its wallpapers?",
+    "How do I revert back to the Default theme in Antigravity?"
+  ]
+}

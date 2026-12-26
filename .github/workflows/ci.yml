@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check manifest, theme and wallpapers
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          m = json.loads(pathlib.Path('plugin.json').read_text())
+          f = pathlib.Path('themes/antigravity-pink-shoal.json')
+          t = json.loads(f.read_text())
+          assert m['name'] == t['id'], 'plugin name and theme id differ'
+          assert f.stat().st_size < 64 * 1024, 'theme is over 64 KiB'
+          for w in t['wallpapers'].values():
+              p = pathlib.Path(w['src'])
+              assert p.stat().st_size < 512 * 1024, f'{p} is over 512 KiB'
+              for e in ET.parse(p).iter():
+                  tag = e.tag.split('}')[-1]
+                  assert tag not in ('script', 'foreignObject', 'filter', 'mask'), f'{p}: <{tag}>'
+                  for k, v in e.attrib.items():
+                      if k.split('}')[-1] == 'href':
+                          assert v.startswith(('#', 'data:')), f'{p}: external link'
+          print('OK')
+          PY
